@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New tab</title>
+<link rel="icon" href="https://www.google.com/chrome/static/images/favicons/favicon-96x96.png">
+
+<style>
+:root {
+  --accent:#4285f4;
+  --accent-soft:#e8f0fe;
+  --bg:#f1f3f4;
+  --surface:#fff;
+  --text:#202124;
+  --muted:#5f6368;
+  --line:#dadce0;
+  --hover:#e8eaed;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+
+.browser {
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+.tabbar {
+  height:43px;
+  background:#dee1e6;
+  display:flex;
+  align-items:end;
+  padding:5px 8px 0;
+  gap:4px;
+  overflow-x:auto;
+}
+
+.tab {
+  min-width:115px;
+  max-width:220px;
+  height:34px;
+  flex:1;
+  background:#caced5;
+  border-radius:9px 9px 0 0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0 10px;
+  cursor:pointer;
+  font-size:12px;
+  color:#444;
+}
+
+.tab.active {background:white;color:#202124}
+
+.tab img {width:15px;height:15px;object-fit:contain}
+
+.tab span {
+  flex:1;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.tab button {
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  color:inherit;
+  border-radius:50%;
+}
+
+.tab button:hover {background:#ddd}
+
+.newtab {
+  width:34px;
+  height:32px;
+  border:0;
+  background:transparent;
+  font-size:22px;
+  cursor:pointer;
+  border-radius:50%;
+}
+
+.newtab:hover {background:#c8ccd2}
+
+.toolbar {
+  height:53px;
+  background:white;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:0 12px;
+}
+
+.navbutton {
+  width:34px;
+  height:34px;
+  border:0;
+  background:transparent;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:19px;
+  color:#5f6368;
+}
+
+.navbutton:hover {background:var(--hover)}
+
+.address {
+  flex:1;
+  height:37px;
+  background:#f1f3f4;
+  border-radius:25px;
+  display:flex;
+  align-items:center;
+  padding:0 13px;
+  gap:10px;
+  border:1px solid transparent;
+}
+
+.address:focus-within {
+  background:white;
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent);
+}
+
+.address input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  font-size:14px;
+}
+
+.address img {width:16px;height:16px}
+
+.address button {
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  color:#666;
+  font-size:17px;
+}
+
+.bookmarks {
+  height:34px;
+  background:white;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0 15px;
+  border-bottom:1px solid #eee;
+  overflow-x:auto;
+}
+
+.bookmark {
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  color:#444;
+  padding:5px 8px;
+  border-radius:5px;
+  white-space:nowrap;
+}
+
+.bookmark:hover {background:var(--hover)}
+.bookmark img {width:14px;height:14px}
+
+.pages {
+  flex:1;
+  position:relative;
+  background:white;
+  min-height:0;
+}
+
+.page {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  display:none;
+  background:white;
+}
+
+.page.active {display:block}
+
+.home {
+  position:absolute;
+  inset:0;
+  display:none;
+  background:white;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:20px;
+}
+
+.home.active {display:flex}
+
+.logo {
+  width:85px;
+  height:85px;
+  object-fit:contain;
+  margin-bottom:20px;
+}
+
+.home h1 {
+  font-size:46px;
+  font-weight:400;
+  letter-spacing:-2px;
+  margin:0 0 30px;
+}
+
+.home-search {
+  width:min(580px,95%);
+  height:49px;
+  border-radius:30px;
+  border:1px solid #dadce0;
+  box-shadow:0 2px 6px #0001;
+  display:flex;
+  align-items:center;
+  padding:0 17px;
+  gap:12px;
+}
+
+.home-search:hover {box-shadow:0 3px 10px #0002}
+
+.home-search:focus-within {
+  border-color:var(--accent);
+}
+
+.home-search input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  font-size:15px;
+}
+
+.home-search button {
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  color:#666;
+}
+
+.shortcuts {
+  margin-top:32px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.shortcut {
+  width:85px;
+  text-align:center;
+  cursor:pointer;
+  font-size:12px;
+  color:#444;
+}
+
+.circle {
+  width:48px;
+  height:48px;
+  background:#f1f3f4;
+  border-radius:50%;
+  margin:0 auto 9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.circle img {width:24px;height:24px;object-fit:contain}
+.shortcut:hover .circle {background:#e5e8eb}
+
+/* SETTINGS */
+
+.settings {
+  position:absolute;
+  z-index:30;
+  right:12px;
+  top:47px;
+  width:310px;
+  max-height:calc(100% - 60px);
+  overflow-y:auto;
+  padding:19px;
+  background:white;
+  border:1px solid #e5e5e5;
+  border-radius:13px;
+  box-shadow:0 5px 25px #0002;
+  display:none;
+}
+
+.settings.show {display:block}
+
+.settings-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:22px;
+}
+
+.settings-header h3 {
+  margin:0;
+  font-size:18px;
+}
+
+.close-settings {
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  font-size:21px;
+  color:#5f6368;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.close-settings:hover {background:#eee}
+
+.setting {margin-bottom:20px}
+
+.setting label {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.setting select {
+  width:100%;
+  padding:11px;
+  border:1px solid #dadce0;
+  border-radius:7px;
+  background:white;
+  font-size:13px;
+  outline-color:var(--accent);
+}
+
+.note {
+  font-size:11px;
+  color:#777;
+  line-height:1.5;
+}
+
+.status {
+  position:absolute;
+  bottom:8px;
+  right:12px;
+  color:#999;
+  font-size:10px;
+  pointer-events:none;
+}
+
+@media(max-width:600px) {
+  .toolbar {padding:0 5px;gap:1px}
+  .navbutton {width:29px}
+  .tab {min-width:105px}
+  .home h1 {font-size:37px}
+  .settings {right:5px;width:min(310px,95%)}
+}
+</style>
+</head>
+
+<body>
+<div class="browser">
+
+<div class="tabbar" id="tabbar">
+<button class="newtab" onclick="newTab()">+</button>
+</div>
+
+<div class="toolbar">
+<button class="navbutton" onclick="goBack()">‹</button>
+<button class="navbutton" onclick="goForward()">›</button>
+<button class="navbutton" onclick="reloadPage()">↻</button>
+<button class="navbutton" onclick="home()">⌂</button>
+
+<form class="address" onsubmit="navigateAddress(event)">
+<img src="https://www.google.com/chrome/static/images/favicons/favicon-96x96.png">
+<input id="address" placeholder="Search or enter a URL" autocomplete="off">
+<button type="button" onclick="bookmarkCurrent()">☆</button>
+</form>
+
+<button class="navbutton" onclick="toggleSettings()" title="Settings">⚙</button>
+<button class="navbutton" onclick="toggleFullscreen()">⛶</button>
+</div>
+
+<div class="bookmarks" id="bookmarks"></div>
+
+<div class="pages" id="pages">
+
+<div class="home active" id="homepage">
+<img class="logo" src="https://www.google.com/chrome/static/images/favicons/favicon-96x96.png">
+<h1>Browser</h1>
+
+<form class="home-search" onsubmit="navigateAddress(event)">
+<span style="color:#777;font-size:20px">⌕</span>
+<input id="homesearch" placeholder="Search the web or enter a URL">
+<button type="submit">↵</button>
+</form>
+
+<div class="shortcuts">
+<div class="shortcut" onclick="openURL('https://bing.com')">
+<div class="circle"><img src="https://www.bing.com/favicon.ico"></div>Bing
+</div>
+<div class="shortcut" onclick="openURL('https://youtube.com')">
+<div class="circle"><img src="https://www.youtube.com/favicon.ico"></div>YouTube
+</div>
+<div class="shortcut" onclick="openURL('https://discord.com')">
+<div class="circle"><img src="https://discord.com/assets/favicon.ico"></div>Discord
+</div>
+<div class="shortcut" onclick="openURL('https://github.com')">
+<div class="circle"><img src="https://github.com/favicon.ico"></div>GitHub
+</div>
+</div>
+</div>
+</div>
+
+<div class="settings" id="settings">
+  <div class="settings-header">
+    <h3>Settings</h3>
+    <button class="close-settings" onclick="toggleSettings()" title="Close settings">×</button>
+  </div>
+
+  <div class="setting">
+    <label for="engine">Search engine</label>
+    <select id="engine" onchange="setEngine(this.value)">
+      <option value="bing">Microsoft Bing</option>
+      <option value="edge">Microsoft Edge Search</option>
+      <option value="duck">DuckDuckGo</option>
+      <option value="brave">Brave Search</option>
+      <option value="yahoo">Yahoo Search</option>
+      <option value="ecosia">Ecosia</option>
+    </select>
+    <p class="note">Choose which search engine is used when you search from the address bar.</p>
+  </div>
+
+  <p class="note">Your preferences are automatically saved.</p>
+</div>
+
+<div class="status" id="status">Ready</div>
+</div>
+
+<script>
+const WORKER = "https://kileapple.idakfda1.workers.dev";
+
+const SEARCH_ENGINES = {
+  bing:"https://www.bing.com/search?q=",
+  edge:"https://www.bing.com/search?q=",
+  duck:"https://html.duckduckgo.com/html/?q=",
+  brave:"https://search.brave.com/search?q=",
+  yahoo:"https://search.yahoo.com/search?p=",
+  ecosia:"https://www.ecosia.org/search?q="
+};
+
+let searchEngine = localStorage.getItem("browser_engine") || "bing";
+let tabs = [];
+let activeTab = null;
+let nextId = 1;
+
+function setEngine(engine) {
+  if (!SEARCH_ENGINES[engine]) return;
+  searchEngine = engine;
+  localStorage.setItem("browser_engine",engine);
+}
+
+function toggleSettings() {
+  document.getElementById("settings").classList.toggle("show");
+}
+
+function normalizeURL(value) {
+  value = value.trim();
+  if (!value) return null;
+
+  if (/^https?:\/\//i.test(value)) return value;
+
+  if (/^localhost(:\d+)?(\/|$)/i.test(value)) {
+    return "http://" + value;
+  }
+
+  if (/^[^\s]+\.[a-z]{2,}([/:?#]|$)/i.test(value)) {
+    return "https://" + value;
+  }
+
+  return SEARCH_ENGINES[searchEngine] + encodeURIComponent(value);
+}
+
+function currentTab() {
+  return tabs.find(t => t.id === activeTab);
+}
+
+function createTab() {
+  const id = nextId++;
+  const frame = document.createElement("iframe");
+
+  frame.className = "page";
+  frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-popups allow-downloads");
+  frame.referrerPolicy = "no-referrer";
+
+  document.getElementById("pages").appendChild(frame);
+
+  const tab = {
+    id,
+    url:null,
+    title:"New Tab",
+    frame,
+    history:[],
+    historyIndex:-1,
+    isHome:true,
+    lastDetectedRedirect:null
+  };
+
+  // If the proxy changes the iframe URL to /proxy?url=DESTINATION after
+  // an upstream redirect, open that destination in a fresh browser tab.
+  frame.addEventListener("load", () => handleFrameLoad(tab));
+
+  tabs.push(tab);
+  renderTab(tab);
+  selectTab(id);
+  return tab;
+}
+
+function renderTab(tab) {
+  let element = document.getElementById("tab-" + tab.id);
+
+  if (!element) {
+    element = document.createElement("div");
+    element.className = "tab";
+    element.id = "tab-" + tab.id;
+
+    element.innerHTML = `
+      <img src="https://www.google.com/chrome/static/images/favicons/favicon-96x96.png">
+      <span>New Tab</span>
+      <button title="Close tab">×</button>
+    `;
+
+    element.addEventListener("click",() => selectTab(tab.id));
+
+    element.querySelector("button").addEventListener("click",e => {
+      e.stopPropagation();
+      closeTab(tab.id);
+    });
+
+    document.getElementById("tabbar").insertBefore(
+      element,document.querySelector(".newtab")
+    );
+  }
+
+  element.querySelector("span").textContent = tab.title;
+  element.classList.toggle("active",tab.id === activeTab);
+}
+
+function selectTab(id) {
+  activeTab = id;
+  const tab = currentTab();
+  if (!tab) return;
+
+  tabs.forEach(t => {
+    t.frame.classList.toggle("active",t.id === id);
+    document.getElementById("tab-" + t.id)
+      ?.classList.toggle("active",t.id === id);
+  });
+
+  document.getElementById("homepage").classList.toggle("active",tab.isHome);
+  document.getElementById("address").value = tab.url || "";
+  updateStatus();
+}
+
+function newTab() {
+  createTab();
+}
+
+function closeTab(id) {
+  const index = tabs.findIndex(t => t.id === id);
+  if (index < 0) return;
+
+  tabs[index].frame.remove();
+  document.getElementById("tab-" + id)?.remove();
+  tabs.splice(index,1);
+
+  if (!tabs.length) createTab();
+  else if (activeTab === id) selectTab(tabs[Math.max(0,index-1)].id);
+}
+
+function navigateAddress(event) {
+  event.preventDefault();
+  const input = event.currentTarget.querySelector("input");
+  const url = normalizeURL(input.value);
+  if (url) openURL(url);
+}
+
+function openURL(url,addHistory=true) {
+  if (!url) return;
+
+  const tab = currentTab();
+  if (!tab) return;
+
+  try {
+    const target = new URL(url);
+    if (!["http:","https:"].includes(target.protocol) ||
+        target.username || target.password) throw new Error();
+    url = target.href;
+  } catch {
+    alert("Invalid website address.");
+    return;
+  }
+
+  tab.url = url;
+  tab.isHome = false;
+
+  if (addHistory) {
+    tab.history = tab.history.slice(0,tab.historyIndex+1);
+    tab.history.push(url);
+    tab.historyIndex++;
+  }
+
+  tab.title = new URL(url).hostname;
+  renderTab(tab);
+
+  document.getElementById("homepage").classList.remove("active");
+  document.getElementById("address").value = url;
+  document.getElementById("status").textContent = "Loading...";
+
+  tab.lastDetectedRedirect = null;
+  tab.frame.src = WORKER + "/proxy?url=" + encodeURIComponent(url);
+}
+
+function handleFrameLoad(tab) {
+  // The iframe is expected to stay on the Worker origin. This lets us read
+  // its proxy URL without trying to inspect the remote website itself.
+  try {
+    const frameURL = new URL(tab.frame.contentWindow.location.href);
+    if (frameURL.origin === new URL(WORKER).origin &&
+        frameURL.pathname.replace(/\/$/, "") === "/proxy") {
+      const destination = frameURL.searchParams.get("url");
+      if (destination) {
+        const finalURL = new URL(destination).href;
+        if (tab.url && finalURL !== new URL(tab.url).href &&
+            finalURL !== tab.lastDetectedRedirect) {
+          tab.lastDetectedRedirect = finalURL;
+          const redirectedTab = createTab();
+          openURL(finalURL);
+          document.getElementById("status").textContent = "Redirect opened in new tab";
+          return;
+        }
+      }
+    }
+
+    const title = tab.frame.contentDocument?.title;
+    if (title) tab.title = title;
+  } catch {
+    // Some proxied pages navigate cross-origin or block iframe inspection.
+  }
+
+  if (tab.id === activeTab) updateStatus();
+  renderTab(tab);
+}
+
+function home() {
+  const tab = currentTab();
+  if (!tab) return;
+
+  tab.isHome = true;
+  tab.url = null;
+  tab.title = "New Tab";
+  tab.frame.src = "about:blank";
+
+  document.getElementById("homepage").classList.add("active");
+  document.getElementById("address").value = "";
+
+  renderTab(tab);
+  updateStatus();
+}
+
+function goBack() {
+  const tab = currentTab();
+  if (!tab || tab.historyIndex <= 0) return;
+  tab.historyIndex--;
+  openURL(tab.history[tab.historyIndex],false);
+}
+
+function goForward() {
+  const tab = currentTab();
+  if (!tab || tab.historyIndex >= tab.history.length-1) return;
+  tab.historyIndex++;
+  openURL(tab.history[tab.historyIndex],false);
+}
+
+function reloadPage() {
+  const tab = currentTab();
+  if (!tab || tab.isHome || !tab.url) return;
+  openURL(tab.url,false);
+}
+
+function bookmarkCurrent() {
+  const tab = currentTab();
+  if (!tab || !tab.url) return;
+
+  const bookmarks = JSON.parse(localStorage.getItem("browser_bookmarks") || "[]");
+
+  if (!bookmarks.includes(tab.url)) {
+    bookmarks.push(tab.url);
+    localStorage.setItem("browser_bookmarks",JSON.stringify(bookmarks));
+  }
+
+  renderBookmarks();
+}
+
+function renderBookmarks() {
+  const container = document.getElementById("bookmarks");
+  container.innerHTML = "";
+
+  const defaults = [
+    ["Bing","https://bing.com"],
+    ["YouTube","https://youtube.com"],
+    ["GitHub","https://github.com"]
+  ];
+
+  const saved = JSON.parse(localStorage.getItem("browser_bookmarks") || "[]");
+
+  [...defaults,...saved.map(url => [new URL(url).hostname,url])].forEach(([name,url]) => {
+    const button = document.createElement("button");
+    button.className = "bookmark";
+
+    const img = document.createElement("img");
+    img.src = "https://www.google.com/s2/favicons?domain_url=" + encodeURIComponent(url);
+
+    const span = document.createElement("span");
+    span.textContent = name;
+
+    button.append(img,span);
+    button.onclick = () => openURL(url);
+    container.appendChild(button);
+  });
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
+}
+
+function updateStatus() {
+  const tab = currentTab();
+  document.getElementById("status").textContent =
+    !tab || tab.isHome ? "Ready" : "Browser Proxy";
+}
+
+document.addEventListener("keydown",e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "t") {
+    e.preventDefault(); newTab();
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "w") {
+    e.preventDefault(); closeTab(activeTab);
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") {
+    e.preventDefault();
+    document.getElementById("address").focus();
+    document.getElementById("address").select();
+  }
+  if (e.key === "F5") {
+    e.preventDefault(); reloadPage();
+  }
+  if (e.key === "Escape") {
+    document.getElementById("settings").classList.remove("show");
+  }
+});
+
+document.getElementById("engine").value = searchEngine;
+createTab();
+renderBookmarks();
+</script>
+</body>
+</html>
