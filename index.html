@@ -564,30 +564,7 @@ body.dark {
       </select>
     </div>
 
-    <div class="setting">
-      <label for="vpnLocation">VPN location preference</label>
-      <select id="vpnLocation" onchange="setVPNLocation(this.value)">
-        <option value="auto">Automatic / Fastest</option>
-        <option value="us">United States</option>
-        <option value="uk">United Kingdom</option>
-        <option value="ca">Canada</option>
-        <option value="de">Germany</option>
-        <option value="nl">Netherlands</option>
-        <option value="ch">Switzerland</option>
-        <option value="se">Sweden</option>
-        <option value="jp">Japan</option>
-        <option value="au">Australia</option>
-      </select>
-      <p class="note">This saves your preferred country. Your actual VPN location must be selected in your VPN provider's app.</p>
-
-      <div class="vpn-status" id="vpnStatus">
-        VPN preference saved. No VPN connection is controlled by this browser.
-      </div>
-
-      <button class="vpn-button" onclick="openVPNProvider()">
-        Open VPN provider
-      </button>
-    </div>
+   
 
     <p class="note">Your preferences are automatically saved.</p>
   </div>
@@ -606,7 +583,7 @@ body.dark {
 
 <script>
 /* INTERNAL BROWSER CONFIGURATION */
-const WORKER = "https://kileapple.idakfda1.workers.dev";
+const WORKER = "https://justworking.idakfda1.workers.dev";
 
 const SEARCH_ENGINES = {
   edge:"https://www.bing.com/search?q=",
