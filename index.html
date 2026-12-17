@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,481 +9,452 @@
 
 <style>
 :root {
-  --bg:#f1f3f4;
-  --surface:#fff;
-  --text:#202124;
-  --muted:#5f6368;
-  --line:#dadce0;
-  --hover:#e8eaed;
-  --blue:#4285f4;
+  --accent: #4285f4;
+  --bg: #f1f3f4;
+  --surface: #fff;
+  --text: #202124;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --hover: #e8eaed;
 }
 
-* {box-sizing:border-box}
+* { box-sizing: border-box; }
 
 body {
-  margin:0;
-  height:100vh;
-  overflow:hidden;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--text);
-  background:var(--bg);
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--bg);
 }
 
-body.dark {
-  --bg:#202124;
-  --surface:#292a2d;
-  --text:#e8eaed;
-  --muted:#aeb0b5;
-  --line:#45464a;
-  --hover:#38393d;
-}
+button, input, select { font: inherit; }
+
+button { -webkit-tap-highlight-color: transparent; }
 
 .browser {
-  height:100vh;
-  display:flex;
-  flex-direction:column;
-  background:var(--surface);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
 }
 
+/* TABS */
+
 .tabbar {
-  height:43px;
-  background:var(--bg);
-  display:flex;
-  align-items:end;
-  padding:5px 8px 0;
-  gap:4px;
-  overflow-x:auto;
+  min-height: 43px;
+  height: 43px;
+  background: #dee1e6;
+  display: flex;
+  align-items: end;
+  padding: 5px 8px 0;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .tab {
-  min-width:115px;
-  max-width:220px;
-  height:34px;
-  flex:1;
-  background:#dfe1e5;
-  border-radius:9px 9px 0 0;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:0 10px;
-  cursor:pointer;
-  font-size:12px;
-  color:#444;
+  min-width: 115px;
+  max-width: 220px;
+  height: 34px;
+  flex: 1 1 150px;
+  background: #caced5;
+  border-radius: 9px 9px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #444;
+  user-select: none;
 }
 
-.dark .tab {background:#35363a;color:#ddd}
-.tab.active {background:var(--surface);color:var(--text)}
-.tab img {width:15px;height:15px;object-fit:contain}
+.tab.active {
+  background: white;
+  color: #202124;
+}
+
+.tab img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
 
 .tab span {
-  flex:1;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .tab button {
-  border:0;
-  background:transparent;
-  cursor:pointer;
-  color:inherit;
-  border-radius:50%;
-  font-size:15px;
+  width: 23px;
+  height: 23px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  border-radius: 50%;
 }
 
-.tab button:hover {background:var(--hover)}
+.tab button:hover { background: #ddd; }
 
 .newtab {
-  width:34px;
-  height:32px;
-  border:0;
-  background:transparent;
-  font-size:22px;
-  cursor:pointer;
-  border-radius:50%;
-  color:var(--text);
+  flex: 0 0 34px;
+  width: 34px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 50%;
 }
 
-.newtab:hover {background:var(--hover)}
+.newtab:hover { background: #c8ccd2; }
+
+/* TOOLBAR */
 
 .toolbar {
-  height:53px;
-  background:var(--surface);
-  display:flex;
-  align-items:center;
-  gap:5px;
-  padding:0 12px;
+  min-height: 53px;
+  height: 53px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 12px;
 }
 
 .navbutton {
-  width:34px;
-  height:34px;
-  border:0;
-  background:transparent;
-  border-radius:50%;
-  cursor:pointer;
-  font-size:19px;
-  color:var(--muted);
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 19px;
+  color: #5f6368;
 }
 
-.navbutton:hover {background:var(--hover)}
+.navbutton:hover { background: var(--hover); }
+
+.navbutton:disabled {
+  opacity: .35;
+  cursor: default;
+}
 
 .address {
-  flex:1;
-  height:37px;
-  background:var(--bg);
-  border-radius:25px;
-  display:flex;
-  align-items:center;
-  padding:0 13px;
-  gap:10px;
-  border:1px solid transparent;
+  flex: 1;
+  min-width: 0;
+  height: 37px;
+  background: #f1f3f4;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  padding: 0 13px;
+  gap: 10px;
+  border: 1px solid transparent;
 }
 
 .address:focus-within {
-  background:var(--surface);
-  border-color:var(--blue);
+  background: white;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .address input {
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:var(--text);
-  font-size:14px;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
 }
 
-.address img {width:16px;height:16px}
+.address img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
 
 .address button {
-  border:0;
-  background:transparent;
-  cursor:pointer;
-  color:var(--muted);
-  font-size:17px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #666;
+  font-size: 18px;
 }
 
+.address button:hover { color: var(--accent); }
+
+/* BOOKMARKS */
+
 .bookmarks {
-  min-height:34px;
-  background:var(--surface);
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:0 15px;
-  border-bottom:1px solid var(--line);
-  overflow-x:auto;
+  min-height: 34px;
+  height: 34px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  border-bottom: 1px solid #eee;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .bookmark {
-  border:0;
-  background:transparent;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-size:12px;
-  color:var(--text);
-  padding:5px 8px;
-  border-radius:5px;
-  white-space:nowrap;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #444;
+  padding: 5px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
 }
 
-.bookmark:hover {background:var(--hover)}
-.bookmark img {width:14px;height:14px}
+.bookmark:hover { background: var(--hover); }
+
+.bookmark img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+/* PAGE AREA */
 
 .pages {
-  flex:1;
-  position:relative;
-  background:var(--surface);
-  min-height:0;
+  flex: 1;
+  position: relative;
+  background: white;
+  min-height: 0;
 }
 
 .page {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  border:0;
-  display:none;
-  background:white;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: none;
+  background: white;
 }
 
-.page.active {display:block}
+.page.active { display: block; }
 
 .home {
-  position:absolute;
-  inset:0;
-  display:none;
-  background:var(--surface);
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  padding:20px;
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: white;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px;
+  overflow-y: auto;
 }
 
-.home.active {display:flex}
+.home.active { display: flex; }
 
 .logo {
-  width:85px;
-  height:85px;
-  object-fit:contain;
-  margin-bottom:20px;
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  margin-bottom: 20px;
 }
 
 .home h1 {
-  font-size:46px;
-  font-weight:400;
-  letter-spacing:-2px;
-  margin:0 0 30px;
+  font-size: 46px;
+  font-weight: 400;
+  letter-spacing: -2px;
+  margin: 0 0 30px;
 }
 
 .home-search {
-  width:min(580px,95%);
-  height:49px;
-  border-radius:30px;
-  border:1px solid var(--line);
-  box-shadow:0 2px 6px #0001;
-  display:flex;
-  align-items:center;
-  padding:0 17px;
-  gap:12px;
+  width: min(580px, 95%);
+  height: 49px;
+  border-radius: 30px;
+  border: 1px solid #dadce0;
+  box-shadow: 0 2px 6px #0001;
+  display: flex;
+  align-items: center;
+  padding: 0 17px;
+  gap: 12px;
 }
 
-.home-search:hover {box-shadow:0 3px 10px #0002}
-.home-search:focus-within {border-color:var(--blue)}
+.home-search:hover { box-shadow: 0 3px 10px #0002; }
+
+.home-search:focus-within { border-color: var(--accent); }
 
 .home-search input {
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:var(--text);
-  font-size:15px;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font-size: 15px;
 }
 
 .home-search button {
-  border:0;
-  background:transparent;
-  cursor:pointer;
-  color:var(--muted);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #666;
 }
 
 .shortcuts {
-  margin-top:32px;
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  flex-wrap:wrap;
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 .shortcut {
-  width:85px;
-  text-align:center;
-  cursor:pointer;
-  font-size:12px;
-  color:var(--text);
+  width: 85px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 12px;
+  color: #444;
 }
 
 .circle {
-  width:48px;
-  height:48px;
-  background:var(--bg);
-  border-radius:50%;
-  margin:0 auto 9px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  width: 48px;
+  height: 48px;
+  background: #f1f3f4;
+  border-radius: 50%;
+  margin: 0 auto 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.circle img {width:24px;height:24px;object-fit:contain}
-.shortcut:hover .circle {background:var(--hover)}
+.circle img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.shortcut:hover .circle { background: #e5e8eb; }
 
 /* SETTINGS */
 
 .settings {
-  position:absolute;
-  z-index:30;
-  right:12px;
-  top:47px;
-  width:320px;
-  max-height:calc(100% - 60px);
-  overflow-y:auto;
-  padding:19px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:13px;
-  box-shadow:0 5px 25px #0002;
-  display:none;
+  position: absolute;
+  z-index: 30;
+  right: 12px;
+  top: 47px;
+  width: 310px;
+  max-height: calc(100% - 60px);
+  overflow-y: auto;
+  padding: 19px;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 13px;
+  box-shadow: 0 5px 25px #0002;
+  display: none;
 }
 
-.settings.show {display:block}
+.settings.show { display: block; }
 
 .settings-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
 }
 
 .settings-header h3 {
-  margin:0;
-  font-size:18px;
+  margin: 0;
+  font-size: 18px;
 }
 
 .close-settings {
-  width:30px;
-  height:30px;
-  border:0;
-  border-radius:50%;
-  background:transparent;
-  font-size:21px;
-  color:var(--muted);
-  cursor:pointer;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 21px;
+  color: #5f6368;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.close-settings:hover {background:var(--hover)}
+.close-settings:hover { background: #eee; }
 
-.setting {margin-bottom:22px}
+.setting { margin-bottom: 20px; }
 
 .setting label {
-  display:block;
-  font-size:13px;
-  font-weight:600;
-  margin-bottom:10px;
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
 }
 
 .setting select {
-  width:100%;
-  padding:11px;
-  border:1px solid var(--line);
-  border-radius:7px;
-  background:var(--surface);
-  color:var(--text);
-  font-size:13px;
-  outline-color:var(--blue);
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #dadce0;
+  border-radius: 7px;
+  background: white;
+  font-size: 13px;
+  outline-color: var(--accent);
 }
 
 .note {
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.5;
+  font-size: 11px;
+  color: #777;
+  line-height: 1.5;
 }
-
-.vpn-status {
-  background:var(--bg);
-  padding:12px;
-  border-radius:9px;
-  margin-top:12px;
-  font-size:12px;
-  line-height:1.5;
-}
-
-.vpn-button {
-  width:100%;
-  padding:11px;
-  border:0;
-  border-radius:8px;
-  background:#202124;
-  color:white;
-  cursor:pointer;
-  font-size:13px;
-  margin-top:12px;
-}
-
-.vpn-button:hover {opacity:.85}
 
 .status {
-  position:absolute;
-  bottom:8px;
-  right:12px;
-  color:var(--muted);
-  font-size:10px;
-  pointer-events:none;
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  color: #999;
+  font-size: 10px;
+  pointer-events: none;
+  z-index: 5;
 }
 
-/* WELCOME */
-
-.welcome-overlay {
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:#0008;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+@media(max-width: 600px) {
+  .toolbar { padding: 0 5px; gap: 1px; }
+  .navbutton { flex-basis: 29px; width: 29px; }
+  .tab { min-width: 105px; }
+  .home h1 { font-size: 37px; }
+  .settings { right: 5px; width: min(310px, 95%); }
+  .address { padding: 0 8px; gap: 6px; }
+  .bookmarks { padding: 0 6px; }
 }
 
-.welcome-overlay.show {display:flex}
-
-.welcome-box {
-  width:min(420px,100%);
-  padding:30px;
-  background:var(--surface);
-  color:var(--text);
-  border-radius:18px;
-  box-shadow:0 15px 50px #0003;
-  text-align:center;
-}
-
-.welcome-box img {
-  width:65px;
-  height:65px;
-  margin-bottom:10px;
-}
-
-.welcome-box h2 {
-  font-size:23px;
-  margin:8px 0;
-}
-
-.welcome-box p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-
-.welcome-box button {
-  margin-top:15px;
-  border:0;
-  background:#202124;
-  color:white;
-  padding:12px 25px;
-  border-radius:8px;
-  cursor:pointer;
-}
-
-@media(max-width:600px) {
-  .toolbar {padding:0 5px;gap:1px}
-  .navbutton {width:29px}
-  .tab {min-width:105px}
-  .home h1 {font-size:37px}
-  .settings {right:5px;width:min(320px,95%)}
-}
 </style>
 </head>
 
 <body>
-
 <div class="browser">
 
   <div class="tabbar" id="tabbar">
-    <button class="newtab" onclick="newTab()">+</button>
+    <button class="newtab" onclick="newTab()" title="New tab">+</button>
   </div>
 
   <div class="toolbar">
-    <button class="navbutton" onclick="goBack()" title="Back">‹</button>
-    <button class="navbutton" onclick="goForward()" title="Forward">›</button>
+    <button class="navbutton" id="backButton" onclick="goBack()" title="Back">‹</button>
+    <button class="navbutton" id="forwardButton" onclick="goForward()" title="Forward">›</button>
     <button class="navbutton" onclick="reloadPage()" title="Reload">↻</button>
     <button class="navbutton" onclick="home()" title="Home">⌂</button>
 
     <form class="address" onsubmit="navigateAddress(event)">
-      <img src="https://www.google.com/chrome/static/images/favicons/favicon-96x96.png">
-      <input id="address" placeholder="Search or enter a URL" autocomplete="off">
-      <button type="button" onclick="bookmarkCurrent()" title="Bookmark">☆</button>
+      <img src="https://www.google.com/chrome/static/images/favicons/favicon-96x96.png" alt="">
+      <input id="address" placeholder="Search or enter a URL" autocomplete="off" spellcheck="false">
+      <button type="button" onclick="bookmarkCurrent()" title="Bookmark this page">☆</button>
     </form>
 
     <button class="navbutton" onclick="toggleSettings()" title="Settings">⚙</button>
@@ -494,33 +466,33 @@ body.dark {
   <div class="pages" id="pages">
 
     <div class="home active" id="homepage">
-      <img class="logo" src="https://www.google.com/chrome/static/images/favicons/favicon-96x96.png">
-      <h1>Chrome Web</h1>
+      <img class="logo" src="https://www.google.com/chrome/static/images/favicons/favicon-96x96.png" alt="Chrome">
+      <h1>Browser</h1>
 
       <form class="home-search" onsubmit="navigateAddress(event)">
         <span style="color:#777;font-size:20px">⌕</span>
-        <input id="homesearch" placeholder="Search the web or enter a URL">
+        <input id="homesearch" placeholder="Search the web or enter a URL" autocomplete="off">
         <button type="submit">↵</button>
       </form>
 
       <div class="shortcuts">
         <div class="shortcut" onclick="openURL('https://bing.com')">
-          <div class="circle"><img src="https://www.bing.com/favicon.ico"></div>
+          <div class="circle"><img src="https://www.bing.com/favicon.ico" alt=""></div>
           Bing
         </div>
 
         <div class="shortcut" onclick="openURL('https://youtube.com')">
-          <div class="circle"><img src="https://www.youtube.com/favicon.ico"></div>
+          <div class="circle"><img src="https://www.youtube.com/favicon.ico" alt=""></div>
           YouTube
         </div>
 
         <div class="shortcut" onclick="openURL('https://discord.com')">
-          <div class="circle"><img src="https://discord.com/assets/favicon.ico"></div>
+          <div class="circle"><img src="https://discord.com/assets/favicon.ico" alt=""></div>
           Discord
         </div>
 
         <div class="shortcut" onclick="openURL('https://github.com')">
-          <div class="circle"><img src="https://github.com/favicon.ico"></div>
+          <div class="circle"><img src="https://github.com/favicon.ico" alt=""></div>
           GitHub
         </div>
       </div>
@@ -531,40 +503,21 @@ body.dark {
   <div class="settings" id="settings">
     <div class="settings-header">
       <h3>Settings</h3>
-      <button class="close-settings" onclick="toggleSettings()">×</button>
+      <button class="close-settings" onclick="toggleSettings()" title="Close settings">×</button>
     </div>
 
     <div class="setting">
       <label for="engine">Search engine</label>
       <select id="engine" onchange="setEngine(this.value)">
+        <option value="bing">Microsoft Bing</option>
         <option value="edge">Microsoft Edge Search</option>
         <option value="duck">DuckDuckGo</option>
         <option value="brave">Brave Search</option>
         <option value="yahoo">Yahoo Search</option>
         <option value="ecosia">Ecosia</option>
       </select>
-      <p class="note">Choose the search engine used when searching from the address bar.</p>
+      <p class="note">Choose which search engine is used when you search from the address bar.</p>
     </div>
-
-    <div class="setting">
-      <label for="theme">Appearance</label>
-      <select id="theme" onchange="setTheme(this.value)">
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-        <option value="system">System default</option>
-      </select>
-    </div>
-
-    <div class="setting">
-      <label for="vpnProvider">VPN provider</label>
-      <select id="vpnProvider" onchange="setVPNProvider(this.value)">
-        <option value="mullvad">Mullvad VPN</option>
-        <option value="custom">Other VPN provider</option>
-        <option value="none">None</option>
-      </select>
-    </div>
-
-   
 
     <p class="note">Your preferences are automatically saved.</p>
   </div>
@@ -572,167 +525,144 @@ body.dark {
   <div class="status" id="status">Ready</div>
 </div>
 
-<div class="welcome-overlay" id="welcome">
-  <div class="welcome-box">
-    <img src="https://www.google.com/chrome/static/images/favicons/favicon-96x96.png">
-    <h2>Welcome to Chrome Web!</h2>
-    <p>This project was made by Nexus. and chatgpt lol.</p>
-    <button onclick="closeWelcome()">Get started</button>
-  </div>
-</div>
-
 <script>
-/* INTERNAL BROWSER CONFIGURATION */
+"use strict";
+
+/* CONFIG */
+
 const WORKER = "https://justworking.idakfda1.workers.dev";
 
+const CHROME_ICON =
+  "https://www.google.com/chrome/static/images/favicons/favicon-96x96.png";
+
 const SEARCH_ENGINES = {
-  edge:"https://www.bing.com/search?q=",
-  duck:"https://html.duckduckgo.com/html/?q=",
-  brave:"https://search.brave.com/search?q=",
-  yahoo:"https://search.yahoo.com/search?p=",
-  ecosia:"https://www.ecosia.org/search?q="
+  bing: "https://www.bing.com/search?q=",
+  edge: "https://www.bing.com/search?q=",
+  duck: "https://html.duckduckgo.com/html/?q=",
+  brave: "https://search.brave.com/search?q=",
+  yahoo: "https://search.yahoo.com/search?p=",
+  ecosia: "https://www.ecosia.org/search?q="
 };
 
-let searchEngine = localStorage.getItem("browser_engine") || "bing";
+const DEFAULT_BOOKMARKS = [
+  ["Bing", "https://bing.com"],
+  ["YouTube", "https://youtube.com"],
+  ["GitHub", "https://github.com"]
+];
+
+/* STATE */
+
+let searchEngine =
+  localStorage.getItem("browser_engine") || "bing";
+
+if (!SEARCH_ENGINES[searchEngine]) {
+  searchEngine = "bing";
+}
+
 let tabs = [];
 let activeTab = null;
 let nextId = 1;
+let recentlyClosed = [];
 
-/* SETTINGS */
+/* STORAGE */
+
+function readBookmarks() {
+  try {
+    const value = JSON.parse(
+      localStorage.getItem("browser_bookmarks") || "[]"
+    );
+
+    if (!Array.isArray(value)) return [];
+
+    return value.filter(item => {
+      try {
+        const url = new URL(item);
+        return ["http:", "https:"].includes(url.protocol);
+      } catch {
+        return false;
+      }
+    });
+  } catch {
+    return [];
+  }
+}
+
+function saveBookmarks(items) {
+  localStorage.setItem(
+    "browser_bookmarks",
+    JSON.stringify(items)
+  );
+}
+
+/* SEARCH */
 
 function setEngine(engine) {
   if (!SEARCH_ENGINES[engine]) return;
+
   searchEngine = engine;
-  localStorage.setItem("browser_engine",engine);
+
+  localStorage.setItem("browser_engine", engine);
 }
-
-function setTheme(theme) {
-  localStorage.setItem("browser_theme",theme);
-  applyTheme();
-}
-
-function applyTheme() {
-  const theme = localStorage.getItem("browser_theme") || "light";
-  const dark = theme === "dark" ||
-    (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-  document.body.classList.toggle("dark",dark);
-  document.getElementById("theme").value = theme;
-}
-
-function toggleSettings() {
-  document.getElementById("settings").classList.toggle("show");
-}
-
-/* VPN PREFERENCES
-   This does not create a VPN connection.
-*/
-
-let vpnLocation = localStorage.getItem("cw_vpn_location") || "auto";
-let vpnProvider = localStorage.getItem("cw_vpn_provider") || "mullvad";
-
-function setVPNLocation(location) {
-  vpnLocation = location;
-  localStorage.setItem("cw_vpn_location",location);
-  updateVPNStatus();
-}
-
-function setVPNProvider(provider) {
-  vpnProvider = provider;
-  localStorage.setItem("cw_vpn_provider",provider);
-  updateVPNStatus();
-}
-
-function updateVPNStatus() {
-  const locations = {
-    auto:"Automatic / Fastest",
-    us:"United States",
-    uk:"United Kingdom",
-    ca:"Canada",
-    de:"Germany",
-    nl:"Netherlands",
-    ch:"Switzerland",
-    se:"Sweden",
-    jp:"Japan",
-    au:"Australia"
-  };
-
-  const providers = {
-    mullvad:"Mullvad VPN",
-    custom:"Other VPN provider",
-    none:"None"
-  };
-
-  document.getElementById("vpnStatus").textContent =
-    "Provider preference: " + providers[vpnProvider] +
-    ". Preferred location: " + locations[vpnLocation] +
-    ". This browser cannot connect to or control the VPN.";
-}
-
-function openVPNProvider() {
-  if (vpnProvider === "mullvad") {
-    window.open("https://mullvad.net/", "_blank");
-  } else if (vpnProvider === "custom") {
-    alert("Open your VPN provider's official application to connect.");
-  } else {
-    alert("No VPN provider selected.");
-  }
-}
-
-/* URL HANDLING */
 
 function normalizeURL(value) {
   value = value.trim();
+
   if (!value) return null;
 
-  if (/^https?:\/\//i.test(value)) return value;
-
-  if (/^localhost(:\d+)?(\/|$)/i.test(value)) {
-    return "http://" + value;
+  if (/^https?:\/\//i.test(value)) {
+    return value;
   }
 
-  if (/^[^\s]+\.[a-z]{2,}([/:?#]|$)/i.test(value)) {
+  if (/^[^/\s]+\.[a-z]{2,}([/:?#]|$)/i.test(value)) {
     return "https://" + value;
   }
 
-  return SEARCH_ENGINES[searchEngine] + encodeURIComponent(value);
-}
-
-function currentTab() {
-  return tabs.find(t => t.id === activeTab);
+  return SEARCH_ENGINES[searchEngine] +
+    encodeURIComponent(value);
 }
 
 /* TABS */
 
+function currentTab() {
+  return tabs.find(tab => tab.id === activeTab);
+}
+
 function createTab() {
   const id = nextId++;
+
   const frame = document.createElement("iframe");
 
   frame.className = "page";
+  frame.title = "Browser tab";
+
   frame.setAttribute(
     "sandbox",
-    "allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
+    "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
   );
+
   frame.referrerPolicy = "no-referrer";
 
   document.getElementById("pages").appendChild(frame);
 
   const tab = {
     id,
-    url:null,
-    title:"New Tab",
+    url: null,
+    title: "New Tab",
     frame,
-    history:[],
-    historyIndex:-1,
-    isHome:true,
-    lastDetectedRedirect:null
+    history: [],
+    historyIndex: -1,
+    isHome: true,
+    loading: false,
+    lastRedirect: null
   };
 
-  frame.addEventListener("load",() => handleFrameLoad(tab));
+  frame.addEventListener("load", () => handleFrameLoad(tab));
 
   tabs.push(tab);
+
   renderTab(tab);
   selectTab(id);
+
   return tab;
 }
 
@@ -744,42 +674,66 @@ function renderTab(tab) {
     element.className = "tab";
     element.id = "tab-" + tab.id;
 
-    element.innerHTML = `
-      <img src="https://www.google.com/chrome/static/images/favicons/favicon-96x96.png">
-      <span>New Tab</span>
-      <button title="Close tab">×</button>
-    `;
+    const image = document.createElement("img");
+    image.src = CHROME_ICON;
+    image.alt = "";
 
-    element.addEventListener("click",() => selectTab(tab.id));
+    const span = document.createElement("span");
+    span.textContent = tab.title;
 
-    element.querySelector("button").addEventListener("click",e => {
-      e.stopPropagation();
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "×";
+    close.title = "Close tab";
+
+    close.addEventListener("click", event => {
+      event.stopPropagation();
       closeTab(tab.id);
     });
 
+    element.append(image, span, close);
+
+    element.addEventListener("click", () => {
+      selectTab(tab.id);
+    });
+
     document.getElementById("tabbar").insertBefore(
-      element,document.querySelector(".newtab")
+      element,
+      document.querySelector(".newtab")
     );
   }
 
   element.querySelector("span").textContent = tab.title;
-  element.classList.toggle("active",tab.id === activeTab);
+  element.classList.toggle("active", tab.id === activeTab);
 }
 
 function selectTab(id) {
   activeTab = id;
+
   const tab = currentTab();
   if (!tab) return;
 
-  tabs.forEach(t => {
-    t.frame.classList.toggle("active",t.id === id);
-    document.getElementById("tab-" + t.id)
-      ?.classList.toggle("active",t.id === id);
+  tabs.forEach(item => {
+    item.frame.classList.toggle(
+      "active",
+      item.id === id
+    );
+
+    document.getElementById("tab-" + item.id)
+      ?.classList.toggle("active", item.id === id);
   });
 
-  document.getElementById("homepage").classList.toggle("active",tab.isHome);
-  document.getElementById("address").value = tab.url || "";
-  updateStatus();
+  document.getElementById("homepage")
+    .classList.toggle("active", tab.isHome);
+
+  document.getElementById("address").value =
+    tab.url || "";
+
+  document.getElementById("status").textContent =
+    tab.loading ? "Loading..." :
+    tab.isHome ? "Ready" : "Done";
+
+  updateNavigationButtons();
 }
 
 function newTab() {
@@ -787,16 +741,47 @@ function newTab() {
 }
 
 function closeTab(id) {
-  const index = tabs.findIndex(t => t.id === id);
+  const index = tabs.findIndex(tab => tab.id === id);
+
   if (index < 0) return;
 
-  tabs[index].frame.remove();
-  document.getElementById("tab-" + id)?.remove();
-  tabs.splice(index,1);
+  const tab = tabs[index];
 
-  if (!tabs.length) createTab();
-  else if (activeTab === id) {
-    selectTab(tabs[Math.max(0,index-1)].id);
+  recentlyClosed.push({
+    url: tab.url,
+    history: [...tab.history],
+    historyIndex: tab.historyIndex
+  });
+
+  if (recentlyClosed.length > 10) {
+    recentlyClosed.shift();
+  }
+
+  tab.frame.remove();
+  document.getElementById("tab-" + id)?.remove();
+
+  tabs.splice(index, 1);
+
+  if (!tabs.length) {
+    createTab();
+  } else if (activeTab === id) {
+    selectTab(tabs[Math.max(0, index - 1)].id);
+  }
+
+  updateNavigationButtons();
+}
+
+function reopenClosedTab() {
+  const previous = recentlyClosed.pop();
+
+  if (!previous) return;
+
+  const tab = createTab();
+
+  if (previous.url) {
+    tab.history = previous.history || [];
+    tab.historyIndex = previous.historyIndex ?? -1;
+    openURL(previous.url, false);
   }
 }
 
@@ -804,89 +789,118 @@ function closeTab(id) {
 
 function navigateAddress(event) {
   event.preventDefault();
+
   const input = event.currentTarget.querySelector("input");
   const url = normalizeURL(input.value);
-  if (url) openURL(url);
+
+  if (url) {
+    openURL(url);
+  }
 }
 
-function openURL(url,addHistory=true) {
-  if (!url) return;
+function openURL(value, addHistory = true) {
+  if (!value) return;
 
   const tab = currentTab();
   if (!tab) return;
 
+  let url;
+
   try {
-    const target = new URL(url);
+    const parsed = new URL(value);
 
     if (
-      !["http:","https:"].includes(target.protocol) ||
-      target.username ||
-      target.password
-    ) throw new Error();
+      !["http:", "https:"].includes(parsed.protocol) ||
+      parsed.username ||
+      parsed.password
+    ) {
+      throw new Error("Invalid URL");
+    }
 
-    url = target.href;
+    url = parsed.href;
   } catch {
-    alert("Invalid website address.");
+    alert("Please enter a valid website address.");
     return;
   }
 
   tab.url = url;
   tab.isHome = false;
+  tab.loading = true;
+  tab.lastRedirect = null;
 
   if (addHistory) {
-    tab.history = tab.history.slice(0,tab.historyIndex+1);
+    tab.history = tab.history.slice(0, tab.historyIndex + 1);
     tab.history.push(url);
     tab.historyIndex++;
   }
 
   tab.title = new URL(url).hostname;
+
   renderTab(tab);
 
   document.getElementById("homepage").classList.remove("active");
   document.getElementById("address").value = url;
   document.getElementById("status").textContent = "Loading...";
 
-  tab.lastDetectedRedirect = null;
-  tab.frame.src = WORKER + "/proxy?url=" + encodeURIComponent(url);
+  tab.frame.src =
+    WORKER + "/proxy?url=" + encodeURIComponent(url);
+
+  updateNavigationButtons();
 }
 
 function handleFrameLoad(tab) {
   try {
-    const frameURL = new URL(tab.frame.contentWindow.location.href);
+    const frameURL = new URL(
+      tab.frame.contentWindow.location.href
+    );
 
-    if (
-      frameURL.origin === new URL(WORKER).origin &&
-      frameURL.pathname.replace(/\/$/,"") === "/proxy"
-    ) {
-      const destination = frameURL.searchParams.get("url");
+    if (frameURL.origin === new URL(WORKER).origin) {
+      const isRedirect =
+        frameURL.searchParams.get("redirect") === "1";
 
-      if (destination) {
+      const destination =
+        frameURL.searchParams.get("url");
+
+      if (isRedirect && destination) {
         const finalURL = new URL(destination).href;
 
         if (
-          tab.url &&
-          finalURL !== new URL(tab.url).href &&
-          finalURL !== tab.lastDetectedRedirect
+          finalURL !== tab.lastRedirect &&
+          finalURL !== tab.url
         ) {
-          tab.lastDetectedRedirect = finalURL;
-          createTab();
+          tab.lastRedirect = finalURL;
+
+          // Keep the original tab and open the redirected
+          // destination in a new internal browser tab.
+          tab.frame.src = "about:blank";
+
+          const newRedirectTab = createTab();
           openURL(finalURL);
+
           document.getElementById("status").textContent =
             "Redirect opened in new tab";
+
           return;
         }
       }
+
+      const title = tab.frame.contentDocument?.title;
+
+      if (title && title.trim()) {
+        tab.title = title.trim().slice(0, 60);
+      }
     }
-
-    const title = tab.frame.contentDocument?.title;
-    if (title) tab.title = title;
-
   } catch {
-    // Some websites prevent iframe inspection.
+    // Some pages prevent iframe inspection.
   }
 
-  if (tab.id === activeTab) updateStatus();
+  tab.loading = false;
+
   renderTab(tab);
+
+  if (tab.id === activeTab) {
+    document.getElementById("status").textContent = "Done";
+  }
 }
 
 function home() {
@@ -896,50 +910,72 @@ function home() {
   tab.isHome = true;
   tab.url = null;
   tab.title = "New Tab";
+  tab.loading = false;
+
   tab.frame.src = "about:blank";
 
   document.getElementById("homepage").classList.add("active");
   document.getElementById("address").value = "";
 
   renderTab(tab);
-  updateStatus();
+  updateNavigationButtons();
+
+  document.getElementById("status").textContent = "Ready";
 }
 
 function goBack() {
   const tab = currentTab();
+
   if (!tab || tab.historyIndex <= 0) return;
 
   tab.historyIndex--;
-  openURL(tab.history[tab.historyIndex],false);
+
+  openURL(tab.history[tab.historyIndex], false);
 }
 
 function goForward() {
   const tab = currentTab();
-  if (!tab || tab.historyIndex >= tab.history.length-1) return;
+
+  if (
+    !tab ||
+    tab.historyIndex >= tab.history.length - 1
+  ) return;
 
   tab.historyIndex++;
-  openURL(tab.history[tab.historyIndex],false);
+
+  openURL(tab.history[tab.historyIndex], false);
 }
 
 function reloadPage() {
   const tab = currentTab();
+
   if (!tab || tab.isHome || !tab.url) return;
-  openURL(tab.url,false);
+
+  openURL(tab.url, false);
+}
+
+function updateNavigationButtons() {
+  const tab = currentTab();
+
+  document.getElementById("backButton").disabled =
+    !tab || tab.historyIndex <= 0;
+
+  document.getElementById("forwardButton").disabled =
+    !tab || tab.historyIndex >= tab.history.length - 1;
 }
 
 /* BOOKMARKS */
 
 function bookmarkCurrent() {
   const tab = currentTab();
+
   if (!tab || !tab.url) return;
 
-  const bookmarks = JSON.parse(
-    localStorage.getItem("browser_bookmarks") || "[]"
-  );
+  const bookmarks = readBookmarks();
 
   if (!bookmarks.includes(tab.url)) {
     bookmarks.push(tab.url);
-    localStorage.setItem("browser_bookmarks",JSON.stringify(bookmarks));
+    saveBookmarks(bookmarks);
   }
 
   renderBookmarks();
@@ -947,105 +983,181 @@ function bookmarkCurrent() {
 
 function renderBookmarks() {
   const container = document.getElementById("bookmarks");
+
   container.innerHTML = "";
 
-  const defaults = [
-    ["Bing","https://bing.com"],
-    ["YouTube","https://youtube.com"],
-    ["GitHub","https://github.com"]
+  const saved = readBookmarks();
+
+  const all = [
+    ...DEFAULT_BOOKMARKS,
+    ...saved.map(url => {
+      let name = url;
+
+      try {
+        name = new URL(url).hostname.replace(/^www\./, "");
+      } catch {}
+
+      return [name, url];
+    })
   ];
 
-  const saved = JSON.parse(
-    localStorage.getItem("browser_bookmarks") || "[]"
-  );
+  all.forEach(([name, url]) => {
+    const button = document.createElement("button");
+    button.className = "bookmark";
+    button.type = "button";
+    button.title = url;
 
-  [...defaults,...saved.map(url => [new URL(url).hostname,url])]
-    .forEach(([name,url]) => {
-      const button = document.createElement("button");
-      button.className = "bookmark";
+    const img = document.createElement("img");
 
-      const img = document.createElement("img");
-      img.src =
-        "https://www.google.com/s2/favicons?domain_url=" +
-        encodeURIComponent(url);
+    let hostname;
 
-      const span = document.createElement("span");
-      span.textContent = name;
+    try {
+      hostname = new URL(url).hostname;
+    } catch {
+      return;
+    }
 
-      button.append(img,span);
-      button.onclick = () => openURL(url);
-      container.appendChild(button);
+    img.src =
+      "https://icons.duckduckgo.com/ip3/" +
+      encodeURIComponent(hostname) + ".ico";
+
+    img.onerror = () => {
+      img.src = CHROME_ICON;
+    };
+
+    const span = document.createElement("span");
+    span.textContent = name;
+
+    button.append(img, span);
+
+    button.addEventListener("click", () => {
+      openURL(url);
     });
+
+    // Right-click a saved bookmark to remove it.
+    if (saved.includes(url)) {
+      button.addEventListener("contextmenu", event => {
+        event.preventDefault();
+
+        const updated = readBookmarks().filter(
+          item => item !== url
+        );
+
+        saveBookmarks(updated);
+        renderBookmarks();
+      });
+    }
+
+    container.appendChild(button);
+  });
 }
 
-/* FULLSCREEN AND STATUS */
+/* SETTINGS */
 
-function toggleFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen?.();
-  } else {
-    document.exitFullscreen?.();
+function toggleSettings() {
+  document.getElementById("settings")
+    .classList.toggle("show");
+}
+
+document.addEventListener("click", event => {
+  const settings = document.getElementById("settings");
+
+  if (
+    settings.classList.contains("show") &&
+    !settings.contains(event.target) &&
+    !event.target.closest('[title="Settings"]')
+  ) {
+    settings.classList.remove("show");
   }
-}
+});
 
-function updateStatus() {
-  const tab = currentTab();
+/* FULLSCREEN */
 
-  document.getElementById("status").textContent =
-    !tab || tab.isHome ? "Ready" : "Browser Proxy";
-}
-
-/* WELCOME */
-
-function closeWelcome() {
-  document.getElementById("welcome").classList.remove("show");
-  localStorage.setItem("cw_welcomed","true");
+async function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch {
+    document.getElementById("status").textContent =
+      "Fullscreen unavailable";
+  }
 }
 
 /* KEYBOARD SHORTCUTS */
 
-document.addEventListener("keydown",e => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "t") {
-    e.preventDefault();
+document.addEventListener("keydown", event => {
+  const key = event.key.toLowerCase();
+  const control = event.ctrlKey || event.metaKey;
+
+  if (control && key === "t") {
+    event.preventDefault();
     newTab();
   }
 
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "w") {
-    e.preventDefault();
+  if (control && key === "w") {
+    event.preventDefault();
     closeTab(activeTab);
   }
 
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") {
-    e.preventDefault();
-    document.getElementById("address").focus();
-    document.getElementById("address").select();
+  if (control && key === "l") {
+    event.preventDefault();
+
+    const address = document.getElementById("address");
+    address.focus();
+    address.select();
   }
 
-  if (e.key === "F5") {
-    e.preventDefault();
+  if (control && key === "d") {
+    event.preventDefault();
+    bookmarkCurrent();
+  }
+
+  if (control && event.shiftKey && key === "t") {
+    event.preventDefault();
+    reopenClosedTab();
+  }
+
+  if (control && key === "tab") {
+    event.preventDefault();
+
+    if (tabs.length > 1) {
+      const index = tabs.findIndex(tab => tab.id === activeTab);
+      const next = tabs[(index + 1) % tabs.length];
+      selectTab(next.id);
+    }
+  }
+
+  if (event.key === "F5") {
+    event.preventDefault();
     reloadPage();
   }
 
-  if (e.key === "Escape") {
-    document.getElementById("settings").classList.remove("show");
+  if (event.key === "Escape") {
+    document.getElementById("settings")
+      .classList.remove("show");
+  }
+
+  if (event.altKey && event.key === "ArrowLeft") {
+    event.preventDefault();
+    goBack();
+  }
+
+  if (event.altKey && event.key === "ArrowRight") {
+    eve ex nt.preventDefault();
+    goForward();
   }
 });
 
-/* STARTUP */
+/* START */
 
 document.getElementById("engine").value = searchEngine;
-document.getElementById("vpnLocation").value = vpnLocation;
-document.getElementById("vpnProvider").value = vpnProvider;
 
-applyTheme();
-updateVPNStatus();
 createTab();
 renderBookmarks();
 
-if (!localStorage.getItem("cw_welcomed")) {
-  document.getElementById("welcome").classList.add("show");
-}
 </script>
-
 </body>
 </html>
